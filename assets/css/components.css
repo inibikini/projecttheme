@@ -121,7 +121,7 @@ body.home .page-header__video {
 /*** Font Filter Section ***/
 
 .filter-section {
-  --filter-background: #0c0c0c;
+  --filter-background: var(--theme-color-background-dark);
   --filter-foreground: #d3d3d3;
   background-color: var(--filter-background);
   color: var(--filter-foreground);
@@ -250,7 +250,7 @@ html[data-color-mode="light"] #content {
 
 html[data-color-mode="dark"] body,
 html[data-color-mode="dark"] #content {
-  background-color: #0c0c0c;
+  background-color: var(--theme-color-background-dark);
   color: #f1f1f1;
 }
 
@@ -290,7 +290,7 @@ html[data-color-mode="light"] .page-header__cta:focus-visible {
 /*** Font Sample Input ***/
 
 .enter-text {
-  background-color: #0c0c0c;
+  background-color: var(--theme-color-background-dark);
   border: 1px solid #494949;
   color: #f1f1f1;
   font-family: var(--theme-font-family-body);
@@ -773,7 +773,7 @@ html[data-color-mode="light"] .about {
 /*** Find Your Match Heading ***/
 
 .fym_heading {
-  background-color: #0c0c0c;
+  background-color: var(--theme-color-background-dark);
   color: #cbd2e0;
   padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
   padding-top: clamp(2.5rem, 5vw, 4.5rem);

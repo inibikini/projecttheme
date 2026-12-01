@@ -3,7 +3,7 @@
  */
 .site-footer,
 .section.footer {
-  background-color: #0c0c0c;
+  background-color: var(--theme-color-background-dark);
   border-top: 1px solid #cbd2e0;
   color: #cbd2e0;
   display: block;
