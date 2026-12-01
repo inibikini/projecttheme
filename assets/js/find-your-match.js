@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        window.location.assign(destination.href);
+        window.open(destination.href, '_blank', 'noopener,noreferrer');
         return;
       }
 
