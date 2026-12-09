@@ -350,7 +350,8 @@ html[data-color-mode="light"] .page-header__cta:focus-visible {
 
 .enter-text {
   background-color: var(--theme-color-background-dark);
-  border: 1px solid #494949;
+  border-top: 1px solid #494949;
+  border-bottom: 1px solid #494949;
   color: #f1f1f1;
   font-family: var(--theme-font-family-body);
 }
@@ -375,8 +376,8 @@ html[data-color-mode="light"] .page-header__cta:focus-visible {
 }
 
 .enter-text__input::placeholder {
-  color: currentColor;
-  opacity: 0.5;
+  color: #8C96AB;
+  opacity: 1;
 }
 
 .enter-text__input:focus-visible {
