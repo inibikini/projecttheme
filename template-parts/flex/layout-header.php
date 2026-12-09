@@ -39,11 +39,31 @@ $cta_rel = $cta_target === '_blank' ? 'noopener noreferrer' : '';
       <p class="page-header__greeting"><?php echo esc_html($greeting); ?></p>
     <?php endif; ?>
 
-    <?php if ($title) : ?>
-      <h1 class="page-header__title"><?php echo esc_html($title); ?></h1>
-    <?php endif; ?>
+    <?php
+    $normalized_title = strtoupper(trim(preg_replace('/\s+/', ' ', wp_strip_all_tags((string) $title))));
+    $normalized_title = str_replace(['’', '‘'], "'", $normalized_title);
+    $is_landing_title = (bool) preg_match('/^TELL\s+ME\s*(?:\.{3}|…)?\s*WHAT.?S\s+YOUR\s+TYPE\??$/', $normalized_title);
+    ?>
 
-    <?php if ($text) : ?>
+    <?php if ($title) : ?>
+      <?php if ($is_landing_title) : ?>
+        <div class="page-header__landing-title">
+          <h1 class="page-header__title">
+            <span class="page-header__title-first">TELL ME ...</span>
+            <span class="page-header__title-middle">WHAT'S YOUR</span>
+            <span class="page-header__title-last">TYPE?</span>
+          </h1>
+          <?php if ($text) : ?>
+            <div class="page-header__text"><?php echo wp_kses_post($text); ?></div>
+          <?php endif; ?>
+        </div>
+      <?php else : ?>
+        <h1 class="page-header__title"><?php echo esc_html($title); ?></h1>
+        <?php if ($text) : ?>
+          <div class="page-header__text"><?php echo wp_kses_post($text); ?></div>
+        <?php endif; ?>
+      <?php endif; ?>
+    <?php elseif ($text) : ?>
       <div class="page-header__text"><?php echo wp_kses_post($text); ?></div>
     <?php endif; ?>
 
