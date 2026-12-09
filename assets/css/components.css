@@ -1285,6 +1285,7 @@ html[data-color-mode="light"] .share_fonts_form .share-fonts-form__button:focus-
   position: relative;
   text-align: center;
   width: 100%;
+  transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out;
 }
 
 .font-card:hover,
@@ -1299,11 +1300,12 @@ html[data-color-mode="light"] .share_fonts_form .share-fonts-form__button:focus-
   inset: 0;
   pointer-events: none;
   position: absolute;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .font-card:hover::after,
 .font-card:focus-within::after {
-  background: transparent;
+  opacity: 0;
 }
 
 .font-card__background {
@@ -1311,13 +1313,13 @@ html[data-color-mode="light"] .share_fonts_form .share-fonts-form__button:focus-
   inset: 0;
   object-fit: cover;
   position: absolute;
+  transition: opacity 0.3s ease-in-out;
   width: 100%;
 }
 
 .font-card:hover .font-card__background,
 .font-card:focus-within .font-card__background {
   opacity: 0;
-  visibility: hidden;
 }
 
 .font-card__content {
@@ -1404,11 +1406,6 @@ html[data-color-mode="light"] .font-card::after {
   background: linear-gradient(rgba(236, 238, 242, 0.3), rgba(236, 238, 242, 0.62));
 }
 
-html[data-color-mode="light"] .font-card:hover::after,
-html[data-color-mode="light"] .font-card:focus-within::after {
-  background: transparent;
-}
-
 html[data-color-mode="light"] .font-card__button {
   color: #202020;
 }
@@ -1424,6 +1421,12 @@ html[data-color-mode="light"] .font-card__button--primary {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .font-card,
+  .font-card::after,
+  .font-card__background {
+    transition: none;
+  }
+
   .page-header__video {
     display: none;
   }
