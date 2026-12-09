@@ -1413,6 +1413,10 @@ html[data-color-mode="light"] .font-card__button {
   color: #202020;
 }
 
+html[data-color-mode="light"] .font-card__button--secondary {
+  border-color: #202020;
+}
+
 html[data-color-mode="light"] .font-card__button--primary {
   background-color: #202020;
   border-color: #202020;
