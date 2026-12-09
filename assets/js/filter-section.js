@@ -21,6 +21,16 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem(storageKey, mode);
     document.cookie = `projecttheme_color_mode=${mode};path=/;max-age=${60 * 60 * 24 * 365};SameSite=Lax`;
 
+    document.querySelectorAll('.page-header__video[data-dark-src][data-light-src]').forEach((video) => {
+      if (video.dataset.activeMode === mode) {
+        return;
+      }
+
+      video.src = mode === 'light' ? video.dataset.lightSrc : video.dataset.darkSrc;
+      video.dataset.activeMode = mode;
+      video.load();
+    });
+
     sections.forEach((section) => {
       section.querySelector('.filter-section__mode-input').checked = mode === 'light';
     });
