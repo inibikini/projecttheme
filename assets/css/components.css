@@ -491,6 +491,18 @@ html[data-color-mode="light"] .play-with-font__control[aria-pressed="true"] .pla
   outline-offset: 3px;
 }
 
+.font-box__name,
+.font-box__sample {
+  transition: transform 0.3s ease-in-out;
+}
+
+.font-box:hover .font-box__name,
+.font-box:hover .font-box__sample,
+.font-box:focus-visible .font-box__name,
+.font-box:focus-visible .font-box__sample {
+  transform: scale(1.1);
+}
+
 .font-box[data-font-family="josefin-slab"] {
   font-family: "Josefin Slab", Georgia, serif;
 }
@@ -1423,7 +1435,9 @@ html[data-color-mode="light"] .font-card__button--primary {
 @media (prefers-reduced-motion: reduce) {
   .font-card,
   .font-card::after,
-  .font-card__background {
+  .font-card__background,
+  .font-box__name,
+  .font-box__sample {
     transition: none;
   }
 
