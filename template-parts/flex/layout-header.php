@@ -97,7 +97,7 @@ $cta_rel = $cta_target === '_blank' ? 'noopener noreferrer' : '';
     <?php endif; ?>
 
     <?php if ($cta_url) : ?>
-      <a class="page-header__cta" href="<?php echo esc_url($cta_url); ?>" target="<?php echo esc_attr($cta_target); ?>" rel="<?php echo esc_attr($cta_rel); ?>">
+      <a class="page-header__cta" href="#font-filter-section" data-scroll-to="font-filter-section">
         <?php echo esc_html($cta_title ?: __('Get Started', 'projecttheme')); ?>
       </a>
     <?php endif; ?>

@@ -10,7 +10,7 @@
 
 <script type="text/plain"
  data-cookieconsent="statistics"
- src="https://www.googletagmanager.com/gtag/js?id=G-7037RS0L2S">
+ src="https://www.googletagmanager.com/gtag/js?id=G-LE5LMDQ026">
 </script>
 
 <script type="text/plain" data-cookieconsent="statistics">
@@ -21,7 +21,7 @@
  }
 
  gtag('js', new Date());
- gtag('config', 'G-7037RS0L2S');
+ gtag('config', 'G-LE5LMDQ026 ');
 </script>
 </head>
 

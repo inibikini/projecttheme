@@ -1,7 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
   const sections = document.querySelectorAll('.filter-section');
+  const scrollLinks = document.querySelectorAll('[data-scroll-to]');
 
   const storageKey = 'projecttheme-color-mode';
+
+  scrollLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const target = document.getElementById(link.dataset.scrollTo);
+      if (!target) {
+        return;
+      }
+
+      event.preventDefault();
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+      window.history.replaceState(null, '', `#${link.dataset.scrollTo}`);
+    });
+  });
 
   const cookieMode = document.cookie.match(/(?:^|; )projecttheme_color_mode=(dark|light)(?:;|$)/);
   const storedMode = localStorage.getItem(storageKey) || (cookieMode && cookieMode[1]);
