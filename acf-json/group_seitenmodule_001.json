@@ -2751,7 +2751,7 @@
                         },
                         {
                             "key": "field_header_background_video",
-                            "label": "Background Video",
+                            "label": "Background Video (legacy fallback)",
                             "name": "background_video",
                             "aria-label": "",
                             "type": "file",
@@ -2760,6 +2760,48 @@
                             "conditional_logic": 0,
                             "wrapper": {
                                 "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "min_size": "",
+                            "max_size": "",
+                            "mime_types": "mp4,webm",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_header_dark_background_video",
+                            "label": "Background Video - Dark Mode",
+                            "name": "dark_background_video",
+                            "aria-label": "",
+                            "type": "file",
+                            "instructions": "Upload the MP4 or WebM video used in dark mode.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "min_size": "",
+                            "max_size": "",
+                            "mime_types": "mp4,webm",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_header_light_background_video",
+                            "label": "Background Video - Light Mode",
+                            "name": "light_background_video",
+                            "aria-label": "",
+                            "type": "file",
+                            "instructions": "Upload the MP4 or WebM video used in light mode.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
                                 "class": "",
                                 "id": ""
                             },

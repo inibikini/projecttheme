@@ -1,10 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const sections = document.querySelectorAll('.filter-section');
 
-  if (!sections.length) {
-    return;
-  }
-
   const storageKey = 'projecttheme-color-mode';
 
   const cookieMode = document.cookie.match(/(?:^|; )projecttheme_color_mode=(dark|light)(?:;|$)/);
@@ -13,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (storedMode === 'light' || storedMode === 'dark') {
       return storedMode;
     }
-    return sections[0].dataset.defaultMode === 'light' ? 'light' : 'dark';
+    return sections[0]?.dataset.defaultMode === 'light' ? 'light' : 'dark';
   };
 
   const setColorMode = (mode) => {
@@ -21,14 +17,22 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem(storageKey, mode);
     document.cookie = `projecttheme_color_mode=${mode};path=/;max-age=${60 * 60 * 24 * 365};SameSite=Lax`;
 
-    document.querySelectorAll('.page-header__video[data-dark-src][data-light-src]').forEach((video) => {
+    document.querySelectorAll('.page-header__video[data-dark-src][data-light-src], .fym-page-background__video[data-dark-src][data-light-src]').forEach((video) => {
       if (video.dataset.activeMode === mode) {
         return;
       }
 
-      video.src = mode === 'light' ? video.dataset.lightSrc : video.dataset.darkSrc;
+      const nextSrc = mode === 'light' ? video.dataset.lightSrc : video.dataset.darkSrc;
+      if (!nextSrc) {
+        return;
+      }
+
+      video.pause();
+      video.removeAttribute('src');
+      video.src = nextSrc;
       video.dataset.activeMode = mode;
       video.load();
+      video.play().catch(() => {});
     });
 
     sections.forEach((section) => {

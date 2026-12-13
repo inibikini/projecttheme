@@ -2,23 +2,43 @@
 $greeting = get_sub_field('greeting');
 $title = get_sub_field('title');
 $text = get_sub_field('text');
-$background_video = get_sub_field('background_video');
-$background_video_url = is_array($background_video) && !empty($background_video['url']) ? $background_video['url'] : '';
-$background_video_type = is_array($background_video) && !empty($background_video['mime_type']) ? $background_video['mime_type'] : '';
-$background_video_mode_sources = null;
+$dark_background_video = get_sub_field('dark_background_video');
+$light_background_video = get_sub_field('light_background_video');
 
-if (is_front_page()) {
-  $upload_dir = wp_upload_dir();
-  $dark_video_path = trailingslashit($upload_dir['basedir']) . 'theme-videos/dark_mode_video.mp4';
-  $light_video_path = trailingslashit($upload_dir['basedir']) . 'theme-videos/light_mode_video.mp4';
+if (empty($dark_background_video) && empty($light_background_video)) {
+  $dark_background_video = get_sub_field('background_video');
+  $light_background_video = $dark_background_video;
+}
 
-  if (file_exists($dark_video_path) && file_exists($light_video_path)) {
-    $background_video_mode_sources = [
-      'dark' => add_query_arg('ver', filemtime($dark_video_path), trailingslashit($upload_dir['baseurl']) . 'theme-videos/dark_mode_video.mp4'),
-      'light' => add_query_arg('ver', filemtime($light_video_path), trailingslashit($upload_dir['baseurl']) . 'theme-videos/light_mode_video.mp4'),
+$get_background_video_data = static function ($video) {
+  if (is_array($video) && !empty($video['url'])) {
+    return [
+      'url' => $video['url'],
+      'type' => !empty($video['mime_type']) ? $video['mime_type'] : '',
     ];
   }
-}
+
+  if (is_numeric($video)) {
+    return [
+      'url' => wp_get_attachment_url($video),
+      'type' => get_post_mime_type($video),
+    ];
+  }
+
+  if (is_string($video) && $video !== '') {
+    return [
+      'url' => $video,
+      'type' => '',
+    ];
+  }
+
+  return null;
+};
+
+$dark_background_video_data = $get_background_video_data($dark_background_video);
+$light_background_video_data = $get_background_video_data($light_background_video);
+$background_video_url = $dark_background_video_data['url'] ?? $light_background_video_data['url'] ?? '';
+$background_video_type = $dark_background_video_data['type'] ?? $light_background_video_data['type'] ?? '';
 $cta = get_sub_field('cta');
 
 $cta_url = is_array($cta) && !empty($cta['url']) ? $cta['url'] : '';
@@ -28,11 +48,20 @@ $cta_rel = $cta_target === '_blank' ? 'noopener noreferrer' : '';
 ?>
 <div class="page-header">
   <?php if ($background_video_url) : ?>
-    <video class="page-header__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"<?php if ($background_video_mode_sources) : ?> data-dark-src="<?php echo esc_url($background_video_mode_sources['dark']); ?>" data-light-src="<?php echo esc_url($background_video_mode_sources['light']); ?>"<?php endif; ?>>
-      <?php if (!$background_video_mode_sources) : ?>
-        <source src="<?php echo esc_url($background_video_url); ?>"<?php if ($background_video_type) : ?> type="<?php echo esc_attr($background_video_type); ?>"<?php endif; ?>>
-      <?php endif; ?>
-    </video>
+      <video
+        class="page-header__video"
+        src="<?php echo esc_url($background_video_url); ?>"
+        <?php if ($background_video_type) : ?>type="<?php echo esc_attr($background_video_type); ?>"<?php endif; ?>
+        <?php if ($dark_background_video_data) : ?>data-dark-src="<?php echo esc_url($dark_background_video_data['url']); ?>"<?php endif; ?>
+        <?php if ($light_background_video_data) : ?>data-light-src="<?php echo esc_url($light_background_video_data['url']); ?>"<?php endif; ?>
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+        tabindex="-1"
+      ></video>
   <?php endif; ?>
   <div class="page-header__content">
     <?php if ($greeting) : ?>
