@@ -155,5 +155,13 @@
     border-radius: 999px;
     display: inline-flex;
     padding: 0.55rem 1.5rem;
+    transition: var(--theme-transition);
+  }
+
+  #site-navigation .main-menu > li:last-child a:hover,
+  #site-navigation .main-menu > li:last-child a:focus-visible {
+    background-color: var(--theme-color-white);
+    border-color: var(--theme-color-white);
+    color: var(--theme-color-black);
   }
 }
